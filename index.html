@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Uber Cargo — independent, unofficial interview prototype of a local commercial cargo marketplace. Fully simulated.">
+<title>Uber Cargo (unofficial concept)</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111827'/%3E%3Cpath d='M6 12h13v9H6zM19 15h4l3 3v3h-7z' fill='%23fff'/%3E%3Ccircle cx='10' cy='23' r='2.5' fill='%23006B56'/%3E%3Ccircle cx='22' cy='23' r='2.5' fill='%23006B56'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header id="demobar" class="demobar" role="banner"></header>
+<main id="app" class="shell" tabindex="-1"></main>
+<div id="toasts" class="toast-area" aria-live="polite"></div>
+<div id="live" class="sr-only" aria-live="polite" role="status"></div>
+<noscript><p style="padding:16px">This prototype needs JavaScript. Everything runs locally in your browser.</p></noscript>
+
+<!-- Domain (shared by simulated backend and UI) -->
+<script src="js/domain/config.js"></script>
+<script src="js/domain/util.js"></script>
+<script src="js/domain/eligibility.js"></script>
+<script src="js/domain/pricing.js"></script>
+<script src="js/domain/lifecycle.js"></script>
+<script src="js/domain/matching.js"></script>
+<!-- Simulated backend (in-browser "local API" + localStorage persistence) -->
+<script src="js/server/db.js"></script>
+<script src="js/server/api.js"></script>
+<script src="js/server/seed.js"></script>
+<!-- UI -->
+<script src="js/client/core.js"></script>
+<script src="js/client/map.js"></script>
+<script src="js/client/entry.js"></script>
+<script src="js/client/business.js"></script>
+<script src="js/client/operator.js"></script>
+<script src="js/client/ops.js"></script>
+<script>UC.app.start();</script>
+</body>
+</html>

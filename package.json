@@ -1,0 +1,19 @@
+{
+  "name": "uber-cargo-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Uber Cargo — independent, unofficial interview prototype. Static HTML/JS app with an in-browser simulated backend.",
+  "license": "MIT",
+  "scripts": {
+    "start": "npx --yes http-server . -p 5173 -c-1 -o",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "test:all": "vitest run && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "vitest": "5.1.2"
+  }
+}
