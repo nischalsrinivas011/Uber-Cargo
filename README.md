@@ -61,11 +61,11 @@ Simulation starts Monday 21 Dec 2026, 9:00 AM Dallas / 10:00 AM Toronto. Seeded 
 npm install
 npm test                     # 53 Vitest unit + API integration tests (domain rules, AT-01…AT-25)
 npx playwright install chromium
-npm run test:e2e             # 18 Playwright tests (9 flows × 390 px mobile + 1440 px desktop) against index.html via file://
+npm run test:e2e             # 20 Playwright tests (10 flows × 390 px mobile + 1440 px desktop) against index.html via file://
 ```
 Set `CHROME_PATH=/path/to/chrome` to use an existing Chrome instead of Playwright's download.
 
-Last run: **53/53** Vitest and **18/18** Playwright passing.
+Last run: **53/53** Vitest and **20/20** Playwright passing.
 
 ## What's included
 

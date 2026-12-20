@@ -165,6 +165,9 @@
         App.current = null; App.renderBar(); return;
       }
     }
+    // Screens read the simulation clock; on a fresh load (refresh or a deep link) the
+    // demo bar hasn't fetched it yet, so load it before the first render.
+    if (!App._clock) App._clock = App.api('GET', '/demo/clock', null, { token: '-', allow401: true }).body;
     var out;
     try { out = match.render(params, loc.query) || {}; }
     catch (e) { console.error(e); out = { html: '<div class="page"><div class="banner error" role="alert">This screen failed to load: ' + esc(e.message) + '. <a href="#/">Start over</a></div></div>' }; }

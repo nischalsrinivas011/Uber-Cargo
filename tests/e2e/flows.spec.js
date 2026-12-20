@@ -115,3 +115,20 @@ test('keyboard: role entry and booking CTA are reachable and labelled', async ({
   await expect(page.locator('h1')).toHaveText('Route & timing');
   await expect(page.locator('label[for=pickup]')).toHaveText('Pickup location');
 });
+
+test('refresh: a shipment screen reloads directly without losing the simulation clock', async ({ page }) => {
+  await login(page, 'u_jordan');
+  await pauseClock(page);
+  await page.click('[data-testid=book-cta]');
+  await page.click('[data-demo]');
+  await page.click('[data-testid=wizard-next]');
+  await page.click('[data-testid=wizard-next]');
+  await page.click('[data-testid=wizard-next]');
+  await page.check('input[data-f=declarationAccepted]');
+  await page.click('[data-testid=wizard-next]');
+  const id = (await page.locator('h1').first().textContent()).trim();
+  await page.reload();
+  await expect(page.locator('h1').first()).toHaveText(id);
+  await expect(page.locator('[data-testid=status-headline]')).toBeVisible();
+  await expect(page.locator('.banner.error')).toHaveCount(0);
+});
